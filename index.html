@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>رادار الاستخبارات - غرفة العمليات المركزية</title>
+    <meta name="description" content="نظام رادار متطور مدعوم بالذكاء الاصطناعي لمراقبة الأخبار العالمية والتهديدات الجيوسياسية في الوقت الفعلي." />
+    <meta name="keywords" content="رادار, استخبارات, أخبار, ذكاء اصطناعي, جيوسياسي, غرفة عمليات" />
+    <meta property="og:title" content="رادار الاستخبارات - غرفة العمليات المركزية" />
+    <meta property="og:description" content="نظام رادار متطور مدعوم بالذكاء الاصطناعي لمراقبة الأخبار العالمية والتهديدات الجيوسياسية." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>" />
+    <script>
+      // More robust fix for "Uncaught TypeError: Cannot set property fetch of #<Window> which has only a getter"
+      (function() {
+        try {
+          const originalFetch = window.fetch;
+          if (originalFetch) {
+            let currentFetch = originalFetch;
+            Object.defineProperty(window, 'fetch', {
+              configurable: true,
+              enumerable: true,
+              get: function() {
+                return currentFetch;
+              },
+              set: function(newFetch) {
+                console.warn('Intercepted attempt to overwrite window.fetch');
+                currentFetch = newFetch;
+              }
+            });
+          }
+        } catch (e) {
+          // If Object.defineProperty fails, it's likely non-configurable.
+          // In that case, we try to at least log it.
+          console.warn('Could not redefine window.fetch:', e);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
